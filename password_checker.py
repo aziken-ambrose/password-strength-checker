@@ -7,18 +7,12 @@ else:
         score = score + 2
     elif len(password) >= 10:
         score = score + 4
-    for character in password:
-        if character.isupper():
+    if any(character.isupper() for character in password):
             score = score + 2
-            break
-    for character in password:
-        if character.isdigit():
+    if any(character.isdigit() for character in password):
             score = score + 2
-            break
-    for character in password:
-        if not character.isalnum():
-            score = score + 4
-            break
+    if any(not character.isalnum() for character in password):
+            score = score + 4           
     print(score)
 #
     if score <= 8:
